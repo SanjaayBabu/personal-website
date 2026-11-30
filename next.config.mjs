@@ -9,6 +9,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  // Keep local Claude worktrees out of build tracing (they are not part of the site)
+  outputFileTracingExcludes: {
+    "*": [".claude/**"],
+  },
   serverExternalPackages: ["remark", "remark-html", "remark-gfm", "unified", "vfile"],
   async rewrites() {
     return [

@@ -27,10 +27,10 @@ function contentTypeForExtension(ext: string) {
 
 export async function GET(
   _req: Request,
-  { params }: { params: { filename: string } }
+  { params }: { params: Promise<{ filename: string }> }
 ) {
   try {
-    const filename = decodeURIComponent(params.filename);
+    const filename = decodeURIComponent((await params).filename);
 
     // Prevent directory traversal
     const resolved = path.normalize(path.join(IMAGES_DIR, filename));

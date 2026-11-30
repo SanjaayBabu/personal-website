@@ -41,8 +41,8 @@ export default async function Image({ params }: Props) {
           color: "#fafafa",
         }}
       >
-        <div style={{ fontSize: 28, color: "#a1a1aa", letterSpacing: "0.02em" }}>
-          {siteConfig.name} · Project
+        <div style={{ display: "flex", fontSize: 28, color: "#a1a1aa", letterSpacing: "0.02em" }}>
+          {`${siteConfig.name} · Project`}
         </div>
         <div
           style={{
